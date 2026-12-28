@@ -1,0 +1,33 @@
+﻿NG3RE Boss HP Manager   /   1.1 Beta
+忍者龙剑传 3 刀锋边缘 · Steam 大师合集 · Windows x64
+作者：WildTea （b站）
+
+快速开始
+1. 退出游戏和其他正在写入游戏文件的工具。先自行备份重要的 Mod、封包与存档。解压后运行 NG3RE-Manager.exe。需要 .NET Framework 4.8，程序未签名，附源码。
+2. 如果未自动找到游戏，点“选择游戏”，选择 NINJA GAIDEN 3 Razor's Edge.exe。旧版曾提示“当前封包或备份不匹配”的玩家可以直接用本版重新校验，无需先删除其他 Mod、验证游戏文件或清空旧备份。
+3. 查看右上角的跳过数量和“冲突”页。选择“推荐半血”、单独拖动滑块或点“仅改 Doku 至 25%”。在“待应用”页核对修改，点“应用设置”并确认。应用时请保证游戏盘至少有一份完整封包大小的可用空间，通常建议预留 3 GB 以上。不要同时运行其他封包工具。
+4. 等待操作完成，再从 Steam 启动。无需常驻。想撤销时退出游戏，点“还原血量”。程序会跳过冲突组，保留其他改动。修改后请继续使用 1.1，不要和旧版交替写入。
+5. 如遇阶段跳过、部位无法破坏或过场异常，可先把对应行设为 100% 并应用。特殊部位、极端倍率及各关卡尚未逐场实测。
+
+与其他 Mod 共用
+• 针对 Steam 6998163 的兼容封包布局。程序读取当前资源目录和角色表，校验压缩数据、结构、范围与血量组。其他文件或封包内其他资源有变化，通常可以继续使用。资源重排、损坏、表结构变更、独立加载器运行时覆盖等情况无法保证兼容。
+• 某组血量偏离原版且与本工具记录不同，整组标为“冲突”。即使只有一个部位冲突，该组剩余血量也原样保留。想改这些组请先用对应 Mod 的管理工具撤销它对血量的修改，然后点“重新校验”。不要硬删备份。其他 Mod 若写入完全相同的数值，程序无法区分来源。
+• 其他 Mod 后装时，先关闭本工具，装完后重新打开核对。若对方整包替换了 databin，本工具不能阻止它覆盖之前的内容。被还原到原值的组可重新设置。运行时覆盖的数据不会反映在本界面。
+• 原有 0.1 / 0.2 / 1.0 RC1 的补丁及其 databin.ng3re-hp50.original 能通过旧版校验时，可直接接管。否则会尝试按当前封包读取，未识别的非原版血量将锁定，旧备份不会被覆盖。若有旧补丁和其他改动叠加，请先保留所有文件。
+
+备份与还原
+• 首次应用时在游戏的 databin 文件夹保留当时完整的封包，名称类似 databin.ng3re-hp11.<编号>.bak。不同起始封包会生成各自的备份，相同的会校验后复用。已接管的旧补丁沿用旧版备份。
+• databin.ng3re-hp11.state 记录本工具管理的倍率和备份标识。请保留它、对应备份及可能出现的 .next 文件，不要从其他电脑复制这些文件。还原后备份仍保留在本机，会占用磁盘空间。
+• 如果自安装以来封包与本工具上次写入结果完全一致，且还原目标与备份一致，可逐字节恢复安装前封包。若检测到其他改动，则在当前封包上只还原仍受本工具管理的生命参数。重新压缩可能需要在文件末尾追加一份资源并更新目录，因此还原后文件大小可能不同。
+• 写入前再次读取当前数据。通过临时副本回读、比对后才替换。遇到备份不符、写入中断或目录不兼容时请保留原文件，关闭其他工具后重新校验。仍失败请提供完整错误截图、其他 Mod 名称和安装顺序，无需发送游戏封包。
+
+倍率说明
+• 33 组含变体及独立部位。同一角色在主线、章节挑战、忍者试炼和水晶骷髅中可能共用参数。实战还会受难度、脚本和部位机制影响。
+• 推荐半血和双倍挑战分别把前 24 组设为 50% 和 200%，并将包括蜘蛛坦克在内的 9 个可选组设回 100%。冲突组始终跳过。“仅改 Doku 至 25%”保留其他待应用值。
+• 滑块范围 25%–200%，每档 5%。特殊坦克上限 100%。倍率按原版基准计算，不重复叠乘。原始小值和保留字段不参与缩放。BossHP.csv 列出所有组的基准值。
+
+English
+Exit the game and other patchers. Back up important files, extract the package and run NG3RE-Manager.exe. Choose English. Select the game's EXE if needed. Requires .NET Framework 4.8 on Windows x64. Unsigned, source included.
+This beta targets archives compatible with the Steam 6998163 layout. It checks the resource directory and HP table locally. Check Conflicts before applying. Unknown non-stock HP is locked by group, including during undo. Identical values from different mods cannot be distinguished. Runtime overrides and incompatible layouts are not covered.
+Half HP and Double HP change 24 groups and reset 9 optional groups to stock. Doku 25% changes only Doku. Conflicts are always skipped. Review Pending, then Apply changes. Keep at least one archive's worth of free space on the game drive. Launch normally through Steam after completion.
+Keep .state, .next if present, and the matching .bak or legacy .original backup. Do not mix manager versions. Undo HP preserves unrelated edits. If nothing else changed it can restore the exact pre-install archive. Backups remain on disk. If verification fails, keep all files and report the exact message and installed mods.
