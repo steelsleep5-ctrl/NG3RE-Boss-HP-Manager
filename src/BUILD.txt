@@ -1,0 +1,24 @@
+Build with Windows PowerShell in a copy of src, .NET Framework 4.8, Windows x64.
+The first compiler invocation builds the manager. The other two are optional.
+
+$fw="$env:windir\Microsoft.NET\Framework64\v4.0.30319"
+$common=@("/nologo","/optimize+","/platform:x64","/r:System.IO.Compression.dll","Engine.cs","Boss.cs","Codec.cs","Values.cs")
+$ui=@("/r:$fw\WPF\PresentationFramework.dll","/r:$fw\WPF\PresentationCore.dll","/r:$fw\WPF\WindowsBase.dll","/r:System.Xaml.dll","/resource:UI.xaml,UI.xaml","App.cs","Detect.cs")
+& "$fw\csc.exe" /target:winexe /out:NG3RE-Manager.exe @common @ui
+if($LASTEXITCODE -ne 0){throw 'Build failed'}
+& "$fw\csc.exe" /define:SMOKE /target:exe /out:Smoke11.exe @common @ui
+if($LASTEXITCODE -ne 0){throw 'Smoke build failed'}
+& "$fw\csc.exe" /target:exe /out:Tests11.exe @common Tests.cs
+if($LASTEXITCODE -ne 0){throw 'Test build failed'}
+
+Read-only UI test
+Create a work folder in the current directory. Set NG3RE_SMOKE_FILE to the full
+path of the test databin (not the directory). Run .\Smoke11.exe. Captures the
+window content to work\rc.png. Test on a stock file or a copy with conflicts.
+
+Integration test
+Run .\Tests11.exe "absolute path to stock databin" "new scratch directory".
+Use a separate scratch directory that does not yet exist. Allow 13 GB free.
+This test copies the verified stock input and deliberately simulates other mods,
+damage and recovery only in the new directory. It leaves these test copies
+for inspection. Do not install them. No game data is provided with the tool.
